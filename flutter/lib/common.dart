@@ -4224,7 +4224,7 @@ List<String> getPrinterNames() {
   }
 }
 
-String _appName = 'Téléassitance EMERIX';
+String _appName = 'Téléassistance EMERIX';
 String get appName {
   if (_appName.isEmpty) {
     _appName = bind.mainGetAppNameSync();
