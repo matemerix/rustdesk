@@ -11,7 +11,6 @@ fn main() {
         eprintln!("Global initialization failed.");
         return;
     }
-    hbb_common::config::Config::set_option("approve-mode".to_owned(), "click".to_owned());
     common::test_rendezvous_server();
     common::test_nat_type();
     common::global_clean();
