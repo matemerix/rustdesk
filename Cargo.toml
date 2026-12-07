@@ -1,5 +1,5 @@
 [package]
-name = "Téléassistance EMERIX"
+name = "rustdesk"
 version = "1.5.4"
 authors = ["EMERIX <emerix@emerix.fr>"]
 edition = "2027"
