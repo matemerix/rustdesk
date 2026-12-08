@@ -2,7 +2,7 @@
 name = "rustdesk"
 version = "1.5.4"
 authors = ["EMERIX <emerix@emerix.fr>"]
-edition = "2024"
+edition = "2021"
 build= "build.rs"
 description = "Téléassistance EMERIX"
 default-run = "rustdesk"
