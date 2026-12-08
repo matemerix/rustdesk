@@ -387,6 +387,11 @@ jobs:
           RENDEZVOUS_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
           RS_PUB_KEY: ${{ secrets.RS_PUB_KEY }}
         run: |
+          # 1. Injecter le serveur et la cle publique en dur avant la compilation
+          (Get-Content libs/hbb_common/src/config.rs) `
+            -replace 'option_env!\("RENDEZVOUS_SERVER"\)', 'Some("${{ secrets.RENDEZVOUS_SERVER }}")' `
+            -replace 'option_env!\("RS_PUB_KEY"\)', 'Some("${{ secrets.RS_PUB_KEY }}")' |
+            Set-Content libs/hbb_common/src/config.rs
           # Windows: build RustDesk
           # --hwcodec is shared by all Windows targets; per-target extras (e.g. --vram) come from the matrix
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec ${{ matrix.job.build-args }}
